@@ -7,10 +7,12 @@ class Time {
         Time.time += Time.deltaTime
     }
 
+    //Ignore t0 to avoid weird frameRates
     static getRefreshRate = () =>
         new Promise(resolve =>
-            requestAnimationFrame(t1 =>
-                requestAnimationFrame(t2 => resolve(1000 / (t2 - t1)))
+            requestAnimationFrame( t0 =>
+                requestAnimationFrame(t1 =>
+                    requestAnimationFrame(t2 => resolve(1000 / (t2 - t1))))
             )
         );
 }

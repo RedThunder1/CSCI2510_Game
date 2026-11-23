@@ -25,7 +25,7 @@ class UI extends GameObject {
     }
 
     drawHealthBar(ctx) {
-        const point = {x: 20, y: window.innerHeight - 20};
+        const point = {x: 20, y: 920};
         ctx.beginPath();
         ctx.lineTo(point.x, point.y);
         ctx.lineTo(point.x, -this.height + point.y);

@@ -74,7 +74,7 @@ class Boss extends Character {
     }
 
     destroy() {
-        SceneManager.currentScene.instantiate(new Goal(20, 100, new Level1()), {x: 20, y: window.innerHeight - 200});
+        SceneManager.currentScene.instantiate(new Goal(20, 100, new Level1()), {x: 20, y: 746});
         super.destroy();
     }
 }

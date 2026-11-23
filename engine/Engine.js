@@ -4,11 +4,13 @@ class Engine {
 
     static layers = ["default", "UI"]
 
+    static lastTimeStep
+
     /*TODO:
-     * Implement fixedUpdate / deltaTime to physics to keep accuracy between computers
+     * Game is set to 1920 x 1080. For now it cant be smaller or bigger but I will account for this later
+     * Collisions break at fast speeds with powerup. Collisions needs to be improved
      * add levels (minimum of 10)
-     *  - base of level 4 is added but needs refined
-     *  - levels 1 - 3 can be refined to make gameplay better
+     *  - levels can be refined to make gameplay better
      * Add other enemies / hazards
      *  - Melee enemy
      *  - explosions / aoe effects
@@ -27,12 +29,20 @@ class Engine {
             Engine.layers = settings.layers
         }
 
-        Time.getRefreshRate().then( value => Time.deltaTime = 1 / value );
-
         requestAnimationFrame(Engine.gameLoop);
     }
 
-    static gameLoop() {
+    static gameLoop(timestamp) {
+        if(!Engine.lastTimeStep){
+            Engine.lastTimeStep = timestamp
+        }
+        else{
+            const diffInMilliseconds = timestamp - Engine.lastTimeStep
+            const diffInSeconds = diffInMilliseconds / 1000
+            Time.deltaTime = Math.min(diffInSeconds, 1/60)
+            Engine.lastTimeStep = timestamp
+        }
+
         SceneManager.update();
 
         Engine.update();
@@ -41,8 +51,10 @@ class Engine {
     }
 
     static draw() {
-        Engine.canvas.width = window.innerWidth;
-        Engine.canvas.height = window.innerHeight;
+        Engine.canvas.width = 1920;
+        Engine.canvas.maxWidth = 1920;
+        Engine.canvas.height = 946;
+        Engine.canvas.maxHeight = 946;
         SceneManager.currentScene.draw(this.ctx);
     }
 

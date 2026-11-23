@@ -1,6 +1,6 @@
 class BossUI extends GameObject {
 
-    width = window.innerWidth - 80;
+    width = 1840;
     height = 50;
 
     maxHealth = 300;

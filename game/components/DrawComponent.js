@@ -4,8 +4,8 @@ class DrawComponent extends Component {
 
         ctx.beginPath();
         ctx.lineTo(0, 500);
-        ctx.lineTo(window.innerWidth, 500);
-        ctx.lineTo(window.innerWidth, 600);
+        ctx.lineTo(1920, 500);
+        ctx.lineTo(1920, 600);
         ctx.lineTo(0, 600);
 
         ctx.fillStyle = "black";

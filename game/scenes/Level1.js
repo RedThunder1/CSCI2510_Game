@@ -6,14 +6,14 @@ class Level1 extends Scene {
 
     start () {
         this.gameObjects = [this.gameObjects.at(0)]
-        this.instantiate(new Terrain(window.innerWidth, 100, 'black', 'floor'), {x: 0, y: window.innerHeight - 100});
-        this.instantiate(new Terrain(20, window.innerHeight, 'black', 'left_wall'), {x: 0, y: 0});
-        this.instantiate(new Terrain(20, window.innerHeight, 'black', 'right_wall'), {x: window.innerWidth - 20, y: 0});
-        this.instantiate(new Terrain(window.innerWidth, 20, 'black', 'ceiling'), {x: 0, y: 0});
+        this.instantiate(new Terrain(1920, 100, 'black', 'floor'), {x: 0, y: 846});
+        this.instantiate(new Terrain(20, 946, 'black', 'left_wall'), {x: 0, y: 0});
+        this.instantiate(new Terrain(20, 946, 'black', 'right_wall'), {x: 1900, y: 0});
+        this.instantiate(new Terrain(1920, 20, 'black', 'ceiling'), {x: 0, y: 0});
         this.instantiate(new Terrain(20, 300, 'black', 'ceiling'), {x: 100, y: 0});
         this.instantiate(new Terrain(20, 300, 'black', 'ceiling'), {x: 180, y: 0});
-        this.instantiate(new Terrain(50, 50, 'black'), {x: 600, y: window.innerHeight - 150});
-        this.instantiate(new Terrain(50, 80, 'black'), {x: 1200, y: window.innerHeight - 180});
+        this.instantiate(new Terrain(50, 50, 'black'), {x: 600, y: 796});
+        this.instantiate(new Terrain(50, 80, 'black'), {x: 1200, y: 766});
 
         this.instantiate(new Player(), {x: 125, y: 50});
 
@@ -33,7 +33,11 @@ class Level1 extends Scene {
         helpText3.addComponent(new TextLabel('Shift to sprint'));
         this.instantiate(helpText3, {x: 900, y: 200});
 
-        this.instantiate(new Goal(100, 100, new Level2()), {x: window.innerWidth - 120, y: window.innerHeight - 200});
+
+        this.instantiate(new Powerup('fireRate', 'powerup'), {x: 200, y: 746});
+
+
+        this.instantiate(new Goal(100, 100, new Level2()), {x: 1800, y: 746});
 
         this.instantiate(new UI('UI', ['UI'], 'UI'));
         super.start();
