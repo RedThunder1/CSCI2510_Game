@@ -21,6 +21,14 @@ class SceneManager {
             this.nextScene = new Level4();
         } else if (Input.keysDown.includes('Digit5')) {
             this.nextScene = new Level5();
+        } else if (Input.keysDown.includes('Digit6')) {
+            this.nextScene = new Level6();
+        } else if (Input.keysDown.includes('Digit7')) {
+            this.nextScene = new Level7();
+        } else if (Input.keysDown.includes('Digit8')) {
+            this.nextScene = new Level8();
+        } else if (Input.keysDown.includes('Digit9')) {
+            this.nextScene = new EndLevel();
         }
 
         if(SceneManager.nextScene) {

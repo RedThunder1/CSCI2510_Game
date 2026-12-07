@@ -5,11 +5,15 @@ class Enemy extends GameObject {
 
     constructor(
         patrolPoints = [],
+        fireRateModifier = 1,
+        speedModifier = 1,
+        right = true,
         width = 50,
         height = 50,
         health = 50,
         speed = 80,
-        accel = 0.1) {
+        accel = 0.1
+        ) {
         super();
         this.height = height;
         this.width = width;
@@ -17,7 +21,8 @@ class Enemy extends GameObject {
         this.tags.push('enemy');
 
         this.addComponent(new BoxCollider(width, height));
-        this.addComponent(new EnemyController(patrolPoints, width, height, health, speed, accel));
+        this.addComponent(new EnemyController(patrolPoints, fireRateModifier, speedModifier, right, width, height, speed, accel));
+        this.addComponent(new HealthController(health));
     }
 
     draw(ctx) {

@@ -2,7 +2,6 @@ class Character extends Component {
     width;
     height;
     speed;
-    health;
     accel;
 
     grounded = false;
@@ -11,24 +10,18 @@ class Character extends Component {
     constructor(
         width = 50,
         height = 50,
-        health = 100,
         speed = 250,
         accel = 0.1,
         name = 'Character') {
         super();
         this.width = width;
         this.height = height;
-        this.health = health;
         this.speed = speed;
         this.accel = accel;
         this.name = name;
     }
 
     update() {
-        if (this.health <= 0) {
-            SceneManager.currentScene.destroy(this.gameObject);
-        }
-
         this.position.y += this.gravity * Time.deltaTime;
 
         this.gameObject.components[0].transform.position = this.position;

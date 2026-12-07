@@ -54,6 +54,15 @@ class Scene {
 
         //Start Camera code
         ctx.save()
+        ctx.translate(0,0)
+
+        if (Engine.cameraWidthInWorldSpace) {
+            const scalar = Engine.cameraWidthInWorldSpace / (Engine.canvas.width)
+            ctx.scale(1 / scalar, 1 / scalar)
+        }
+
+
+        ctx.setTransform(ctx.getTransform().multiply(Camera.main.transform.getWorldMatrix().inverse()))
 
         for (const layer of Engine.layers.filter(l=>l !== "UI")) {
             for (const gameObject of this.gameObjects.filter(go => go.layer === layer)) {

@@ -7,7 +7,7 @@ class StartScene extends Scene {
     start() {
         this.gameObjects[0].components[0].backgroundColor = 'gray';
 
-        this.instantiate(new GameObject('title'), {x: 525, y: 300}, 0, [new TextLabel('Some game name', 'black', 100, true)]);
+        this.instantiate(new GameObject('title'), {x: 525, y: 300}, 0, [new TextLabel('Escape the Facility', 'black', 100, true)]);
 
         this.instantiate(new GameObject('play text'), {x: 725, y: 600}, 0, [new TextLabel('Press space to play', 'black', 50, true)]);
 

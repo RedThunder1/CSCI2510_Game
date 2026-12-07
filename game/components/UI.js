@@ -14,7 +14,7 @@ class UI extends GameObject {
     }
 
     update() {
-        let player = SceneManager.currentScene.get('Player')?.getComponent(Character);
+        let player = SceneManager.currentScene.get('Player')?.getComponent(HealthController);
         this.health = !player ? 0 : player.health;
 
         this.healthWidth = this.health / this.maxHealth;

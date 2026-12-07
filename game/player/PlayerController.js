@@ -55,10 +55,6 @@ class PlayerController extends Character {
             this.shooting = true;
         }
 
-        if (this.health <= 0) {
-            SceneManager.nextScene = new GameOverScene(SceneManager.currentScene);
-        }
-
         super.update();
     }
 
@@ -114,5 +110,9 @@ class PlayerController extends Character {
                 this.damageEffect = 1.5;
                 this.damageEffectTimer = 5;
         }
+    }
+
+    destroy() {
+        SceneManager.nextScene = new GameOverScene(SceneManager.currentScene);
     }
 }

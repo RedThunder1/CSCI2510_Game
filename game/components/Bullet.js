@@ -48,8 +48,8 @@ class Bullet extends GameObject{
 
     onCollision(other) {
         if (!other.gameObject.tags.includes(this.parentTag) && !other.gameObject.tags.includes('bullet')) {
-            if (other.gameObject.getComponent(Character) !== undefined) {
-                other.gameObject.getComponent(Character).health -= this.damage;
+            if (other.gameObject.getComponent(HealthController)) {
+                other.gameObject.getComponent(HealthController).health -= this.damage;
             }
             SceneManager.currentScene.destroy(this);
         }

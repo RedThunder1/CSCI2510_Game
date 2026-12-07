@@ -4,30 +4,39 @@ class EnemyController extends Character {
     currentIndex = 0;
 
     bulletDelay = 2;
+    fireRateModifier;
     shooting = false;
     right = true;
 
     constructor(
         patrolPoints = [],
+        fireRateModifier = 1,
+        speedModifier = 1,
+        right = true,
         width = 50,
         height = 50,
         health = 50,
         speed = 80,
         accel = 0.1) {
-        super(width, height, health, speed, accel, "enemy");
+        super(width, height, speed, accel, "enemy");
+        this.fireRateModifier = fireRateModifier;
         this.patrolPoints = patrolPoints;
         this.currentPoint = patrolPoints[0];
+        this.speed *= speedModifier;
+
+        this.right = right;
     }
 
     update() {
         super.update();
-        this.move();
+        if (this.patrolPoints.length > 0) this.move();
 
         if (this.bulletDelay <= 0) {
             this.bulletDelay = 2;
             this.shooting = false;
         } else if (this.shooting) {
-            this.bulletDelay -= Time.deltaTime;
+            console.log(this.fireRateModifier);
+            this.bulletDelay -= Time.deltaTime * this.fireRateModifier;
         }
 
         if (!this.shooting) {

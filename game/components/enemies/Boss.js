@@ -17,7 +17,8 @@ class Boss extends GameObject {
         this.tags.push('enemy')
 
         this.addComponent(new BoxCollider(width, height));
-        this.addComponent(new BossController(width, height, health, speed, accel));
+        this.addComponent(new BossController(width, height, speed, accel));
+        this.addComponent(new HealthController(health));
     }
 
     draw(ctx) {

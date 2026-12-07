@@ -10,6 +10,7 @@ class Player extends GameObject {
 
         this.addComponent(new BoxCollider(50, 50));
         this.addComponent(new PlayerController());
+        this.addComponent(new HealthController(100));
     }
 
     draw(ctx) {

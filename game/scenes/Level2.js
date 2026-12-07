@@ -28,7 +28,7 @@ class Level2 extends Scene {
         helpText.addComponent(new TextLabel('F to shoot'));
         this.instantiate(helpText, {x: 580, y: 380});
 
-        this.instantiate(new UI('ui', 'ui'))
+        this.instantiate(new UI('UI', ['UI'], 'UI'))
 
         super.start();
     }

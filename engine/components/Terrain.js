@@ -5,7 +5,7 @@ class Terrain extends GameObject {
     color;
     name;
 
-    constructor(width, height, color, name = 'Terrain') {
+    constructor(width, height, color = 'black', name = 'Terrain') {
         super();
         this.width = width;
         this.height = height;
@@ -14,14 +14,6 @@ class Terrain extends GameObject {
 
         this.collider = new BoxCollider(this.width, this.height, name + ' Collider');
         this.addComponent(this.collider);
-    }
-
-    start() {
-
-    }
-
-    update() {
-
     }
 
     draw(ctx) {
