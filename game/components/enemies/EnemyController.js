@@ -15,14 +15,13 @@ class EnemyController extends Character {
         right = true,
         width = 50,
         height = 50,
-        health = 50,
         speed = 80,
         accel = 0.1) {
         super(width, height, speed, accel, "enemy");
         this.fireRateModifier = fireRateModifier;
         this.patrolPoints = patrolPoints;
         this.currentPoint = patrolPoints[0];
-        this.speed *= speedModifier;
+        this.speed = this.speed * speedModifier;
 
         this.right = right;
     }
