@@ -1,5 +1,4 @@
-class Character extends GameObject {
-    prevPosition;
+class Character extends Component {
     width;
     height;
     speed;
@@ -23,22 +22,17 @@ class Character extends GameObject {
         this.speed = speed;
         this.accel = accel;
         this.name = name;
-
-        this.collider = new BoxCollider(width, height);
-        this.addComponent(this.collider);
     }
 
     update() {
-        super.update();
-
         if (this.health <= 0) {
-            SceneManager.currentScene.destroy(this);
+            SceneManager.currentScene.destroy(this.gameObject);
         }
 
         this.position.y += this.gravity * Time.deltaTime;
 
-        this.collider.transform.position = this.position;
-        const collisionData = Physics.isBoxColliding(this.collider);
+        this.gameObject.components[0].transform.position = this.position;
+        const collisionData = Physics.isBoxColliding(this.gameObject.components[0]);
         if (collisionData.length > 0) {
             collisionData.forEach(coll => {
                 if (coll.colliding) {
@@ -50,13 +44,5 @@ class Character extends GameObject {
         } else {
             this.grounded = false;
         }
-    }
-
-    start() {
-
-    }
-
-    move() {
-
     }
 }

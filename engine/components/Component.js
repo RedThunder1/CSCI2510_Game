@@ -1,5 +1,5 @@
 class Component {
-    gameObject
+    gameObject;
 
     didStart = false
 

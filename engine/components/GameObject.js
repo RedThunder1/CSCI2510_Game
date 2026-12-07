@@ -6,12 +6,12 @@ class GameObject {
     collider;
     layer;
 
-    static nextID = 0
-
     constructor(name, tags = [], layer = 'default'){
         this.name = name
         this.tags = tags
         this.layer = layer
+
+        this.transform.gameObject = this;
     }
 
     addComponent(component, parameters) {
@@ -56,9 +56,12 @@ class GameObject {
     }
 
     destroy() {
-        if (this.collider) {
-            const index = Physics.colliders.indexOf(this.collider);
+        if (this.getComponent(Collider)) {
+            const index = Physics.colliders.indexOf(this.getComponent(Collider));
             Physics.colliders.splice(index, 1);
+        }
+        for (const component of this.components) {
+            component.destroy?.();
         }
     }
 

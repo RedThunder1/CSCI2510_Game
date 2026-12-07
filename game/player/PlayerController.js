@@ -1,4 +1,5 @@
-class Player extends Character {
+class PlayerController extends Character {
+
     sprintMultiplier = 1.5; //Sprint multiplier when this holds shift
     jumpPower = 2500; //Power of this jump
     jumping = false; //Is this currently jumping
@@ -16,18 +17,8 @@ class Player extends Character {
     fireRateEffect = 1;
     fireRateEffectTimer = 0;
 
-    points = [
-        this.position,
-        this.position.plus({x: 0, y: this.height}),
-        this.position.plus({x: this.width, y: this.height}),
-        this.position.plus({x: this.width, y: 0}),
-    ]
-
     constructor() {
         super();
-        this.name = 'Player'
-        this.tags.push('player')
-        this.addComponent(new Rectangle(), {points: this.points, color: 'red'})
     }
 
     update() {
@@ -67,13 +58,12 @@ class Player extends Character {
         if (this.health <= 0) {
             SceneManager.nextScene = new GameOverScene(SceneManager.currentScene);
         }
+
         super.update();
     }
 
     move() {
         const sprint = Input.keysDown.includes("ShiftLeft") ? this.sprintMultiplier : 1;
-
-        this.prevPosition = this.position;
 
         if (Input.keysDown.includes('KeyA')) {
             if (this.accel < 1) this.accel += 5 * Time.deltaTime;
@@ -108,10 +98,6 @@ class Player extends Character {
                 this.jumping = false;
             }
         }
-    }
-
-    destroy() {
-        super.destroy();
     }
 
     addEffect(effect) {

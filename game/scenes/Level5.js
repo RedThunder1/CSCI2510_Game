@@ -11,8 +11,6 @@ class Level5 extends Scene {
         this.instantiate(new Terrain(20, 946, 'black', 'right_wall'), {x: 1900, y: 0});
         this.instantiate(new Terrain(1920, 20, 'black', 'ceiling'), {x: 0, y: 0});
 
-        this.instantiate(new Powerup('fireRate', 'fireRate PowerUp'), {x: 600, y: 700})
-
         this.instantiate(new Player(), {x: 1820, y: 786});
 
         this.instantiate(new Boss(), {x: 20, y: 746});

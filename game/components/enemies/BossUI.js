@@ -12,7 +12,7 @@ class BossUI extends GameObject {
     }
 
     update() {
-        const boss = SceneManager.currentScene.get('boss');
+        const boss = SceneManager.currentScene.get('boss')?.getComponent(Character);
         this.health = boss ? boss.health : 0;
 
         this.healthWidth = this.health / this.maxHealth;

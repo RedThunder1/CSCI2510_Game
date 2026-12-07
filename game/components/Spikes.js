@@ -31,7 +31,7 @@ class Spikes extends Terrain {
 
     onCollision(other) {
         if (other.gameObject.tags.includes('player')) {
-            other.gameObject.health = 0;
+            other.gameObject.getComponent(Character).health = 0;
         }
     }
 }
