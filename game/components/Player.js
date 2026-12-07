@@ -15,27 +15,19 @@ class Player extends Character {
     damageEffectTimer = 0;
     fireRateEffect = 1;
     fireRateEffectTimer = 0;
-    
+
+    points = [
+        this.position,
+        this.position.plus({x: 0, y: this.height}),
+        this.position.plus({x: this.width, y: this.height}),
+        this.position.plus({x: this.width, y: 0}),
+    ]
+
     constructor() {
         super();
         this.name = 'Player'
         this.tags.push('player')
-    }
-
-    start() {
-
-    }
-
-    draw(ctx) {
-        super.draw(ctx);
-        ctx.beginPath();
-        ctx.lineTo(this.position.x, this.position.y);
-        ctx.lineTo(this.position.x, this.height + this.position.y);
-        ctx.lineTo(this.width + this.position.x, this.height + this.position.y);
-        ctx.lineTo(this.width + this.position.x, this.position.y);
-
-        ctx.fillStyle = "red";
-        ctx.fill();
+        this.addComponent(new Rectangle(), {points: this.points, color: 'red'})
     }
 
     update() {
@@ -69,11 +61,6 @@ class Player extends Character {
 
         if (Input.keysDown.includes('KeyF') && !this.shooting) {
             SceneManager.currentScene.instantiate(new Bullet('player', this.right ? 1 : -1, this.damageEffect), {x: this.right ? this.position.x + this.width/2 : this.position.x, y: this.position.y + 25});
-            this.shooting = true;
-        }
-
-        if (Input.keysDown.includes('KeyE') && !this.shooting) {
-            SceneManager.currentScene.instantiate(new Slash('player', this.right ? 1 : -1), {x: this.right ? this.position.x + this.width/2 : this.position.x, y: this.position.y + 5});
             this.shooting = true;
         }
 
@@ -128,14 +115,12 @@ class Player extends Character {
     }
 
     addEffect(effect) {
-        console.log('addedEffect')
-
         switch (effect) {
             case 'fireRate':
                 this.fireRateEffect = 2;
                 this.fireRateEffectTimer = 5;
             case 'speed':
-                this.speedEffect = 1.2;
+                this.speedEffect = 1.4;
                 this.speedEffectTimer = 5;
             case 'health':
                 this.health = 100;

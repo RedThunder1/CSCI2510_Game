@@ -13,13 +13,15 @@ class GameObject {
         this.tags = tags
         this.layer = layer
     }
-    addComponent(component){
+
+    addComponent(component, parameters) {
+        Object.assign(component, parameters)
         this.components.push(component)
         component.gameObject = this
     }
 
-    broadcastMessage(message, args = []){
-        for(const component of this.components){
+    broadcastMessage(message, args = []) {
+        for (const component of this.components) {
             component[message]?.(...args)
         }
     }
@@ -40,12 +42,9 @@ class GameObject {
     }
 
     draw(ctx){
-        ctx.save();
         for(const component of this.components) {
-            // @ts-expect-error
             component.draw?.(ctx);
         }
-        ctx.restore();
     }
 
     getComponent(type) {

@@ -5,7 +5,7 @@ class SceneManager {
 
     static start() {
         const save = JSON.parse(localStorage.getItem('save'));
-        this.currentScene = (SceneManager.saveScene = save ? save : new Level1());
+        this.currentScene = (SceneManager.saveScene = save ? save : new StartScene());
         SceneManager.currentScene.start();
     }
 

@@ -31,7 +31,7 @@ class Powerup extends GameObject {
     onCollision(other) {
         if (other.gameObject.tags.includes('player')) {
             other.gameObject.addEffect?.(this.effect)
+            SceneManager.currentScene.destroy(this);
         }
-        SceneManager.currentScene.destroy(this);
     }
 }

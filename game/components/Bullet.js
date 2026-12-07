@@ -8,11 +8,13 @@ class Bullet extends GameObject{
     damage = 10;
     parentTag
 
-    constructor(parentTag, direction, damageModifier) {
+    constructor(parentTag, direction, damageModifier = 1, sizeModifier = 1) {
         super();
         this.parentTag = parentTag;
         this.direction = direction;
         this.damage *= damageModifier;
+        this.width *= sizeModifier;
+        this.height *= sizeModifier;
 
         const collider = new BoxCollider(this.width, this.height, undefined, true);
         this.tags.push('bullet')

@@ -5,8 +5,9 @@ class Boss extends Character {
 
     player;
 
-    burstTimer = 5;
-    burstDuration = 1.5;
+    ultTimer = 5;
+    ultDuration = 1.5;
+    ultType
 
     constructor(
         width = 100,
@@ -39,26 +40,35 @@ class Boss extends Character {
             this.bulletDelay -= Time.deltaTime;
         }
 
-        if (this.burstTimer > 0) {
-            this.burstTimer -= Time.deltaTime;
+        if (this.ultTimer > 0) {
+            this.ultTimer -= Time.deltaTime;
         }
 
-        if (this.burstTimer <= 0 && this.burstDuration > 0) {
-            this.burstDuration -= Time.deltaTime;
+        if (this.ultTimer <= 0 && this.ultDuration > 0) {
+            this.ultDuration -= Time.deltaTime;
         }
 
         if (!this.shooting) {
-            if (this.burstTimer <= 0 && this.burstDuration > 0) {
-                this.bulletDelay = 0.2;
+            if (this.ultTimer <= 0 && this.ultDuration > 0) {
+                if (!this.ultType) this.ultType = Math.random() < 0.5;
+
+                if (this.ultType) {
+                    SceneManager.currentScene.instantiate(new Bullet('enemy', 1, 2, 3), {x: this.position.x + this.width/2, y: this.player ? this.player.position.y + 30: 50});
+                    this.shooting = true;
+                    return;
+                } else {
+                    this.bulletDelay = 0.2;
+                }
             }
 
             SceneManager.currentScene.instantiate(new Bullet('enemy', 1), {x: this.position.x + this.width/2, y: this.player ? this.player.position.y + 30: 50});
             this.shooting = true;
         }
 
-        if (this.burstTimer <= 0 && this.burstDuration <= 0) {
-            this.burstTimer = 5;
-            this.burstDuration = 1.5;
+        if (this.ultTimer <= 0 && this.ultDuration <= 0) {
+            this.ultTimer = 5;
+            this.ultDuration = 1.5;
+            this.ultType = undefined;
         }
     }
 

@@ -7,7 +7,6 @@ class Engine {
     static lastTimeStep
 
     /*TODO:
-     * Game is set to 1920 x 1080. For now it cant be smaller or bigger but I will account for this later
      * Collisions break at fast speeds with powerup. Collisions needs to be improved
      * add levels (minimum of 10)
      *  - levels can be refined to make gameplay better
@@ -20,10 +19,15 @@ class Engine {
         Engine.canvas = document.getElementById("canv");
         Engine.ctx = Engine.canvas.getContext("2d");
 
-        addEventListener("keydown", Input.keyDown);
-        addEventListener("keyup", Input.keyUp);
+        addEventListener("keydown", Input.keydown);
+        addEventListener("keyup", Input.keyup);
+        addEventListener("mousemove", Input.keydown);
+        addEventListener("mousedown", Input.mousedown);
+        addEventListener("mouseup", Input.mouseup);
 
-        SceneManager.start(SceneManager.saveScene);
+        addEventListener("contextmenu", e=>e.preventDefault())
+
+        SceneManager.start();
 
         if(settings){
             Engine.layers = settings.layers

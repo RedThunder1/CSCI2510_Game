@@ -12,7 +12,6 @@ class BreakableTerrain extends Terrain {
 
     update() {
         super.update();
-        console.log(this.health, this.colorIndex);
         if (this.health === 20) { this.colorIndex = 1; }
         else if (this.health === 10) { this.colorIndex = 2; }
         else if (this.health <= 0) { SceneManager.currentScene.destroy(this); }
