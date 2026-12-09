@@ -18,28 +18,14 @@ class Scene {
             });
         }
 
+        gameObject.start();
+
         return gameObject
     }
 
-    instantiateMultiple(instantiateObjects) {
-        instantiateObjects.forEach(go => {
-            this.gameObjects.push(go.gameObject);
-            go.gameObject.transform.position = go.position;
-            go.gameObject.transform.rotation = go.rotation ? go.rotation : 0;
-
-            if (go.components) {
-                go.components.forEach(component => {
-                    go.gameObject.addComponent(component);
-                });
-            }
-        })
-
-    }
-
+    // Game objects don't run start when they are instantiated after the scene starts so its moved to when they are instantiated
     start() {
-        for (const gameObject of this.gameObjects) {
-            gameObject.start();
-        }
+
     }
 
     update() {
