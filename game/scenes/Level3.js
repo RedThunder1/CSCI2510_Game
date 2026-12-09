@@ -1,7 +1,4 @@
 class Level3 extends Scene {
-    constructor() {
-        super();
-    }
 
     start() {
         this.gameObjects = [this.gameObjects.at(0)]
@@ -20,7 +17,7 @@ class Level3 extends Scene {
         this.instantiate(new Enemy([1849, 600.1]), {x: 700, y: 796});
         this.instantiate(new Player(), {x: 100, y: 650});
 
-        this.instantiate(new UI('UI', ['UI'], 'UI'));
+        this.instantiate(new GameObject('UI', ['UI'], 'UI'), {x: 0, y: 0}, 0,[new UI()])
 
         super.start();
     }

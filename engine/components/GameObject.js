@@ -3,7 +3,6 @@ class GameObject {
     transform = new Transform();
     tags = [];
     name = "";
-    collider;
     layer;
 
     constructor(name, tags = [], layer = 'default'){

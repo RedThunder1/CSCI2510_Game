@@ -1,9 +1,0 @@
-class UpdateComponent {
-    start() {
-
-    }
-
-    update() {
-
-    }
-}

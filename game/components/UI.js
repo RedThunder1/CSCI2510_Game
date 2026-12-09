@@ -1,4 +1,4 @@
-class UI extends GameObject {
+class UI extends Component {
     //health bar
     width = 200;
     height = 50;
@@ -10,7 +10,7 @@ class UI extends GameObject {
     gameOver = false;
 
     start() {
-        this.addComponent(new TextLabel('-/-', 'white', 20, false, {x: 300, y: 0}))
+        this.gameObject.addComponent(new TextLabel('-/-', 'white', 20, false, {x: 300, y: 0}))
     }
 
     update() {

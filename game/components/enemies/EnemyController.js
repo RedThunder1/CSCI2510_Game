@@ -34,7 +34,6 @@ class EnemyController extends Character {
             this.bulletDelay = 2;
             this.shooting = false;
         } else if (this.shooting) {
-            console.log(this.fireRateModifier);
             this.bulletDelay -= Time.deltaTime * this.fireRateModifier;
         }
 

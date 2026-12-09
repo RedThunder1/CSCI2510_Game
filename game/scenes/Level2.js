@@ -1,7 +1,4 @@
 class Level2 extends Scene {
-    constructor() {
-        super();
-    }
 
     start() {
         this.gameObjects = [this.gameObjects.at(0)]
@@ -28,7 +25,7 @@ class Level2 extends Scene {
         helpText.addComponent(new TextLabel('F to shoot'));
         this.instantiate(helpText, {x: 580, y: 380});
 
-        this.instantiate(new UI('UI', ['UI'], 'UI'))
+        this.instantiate(new GameObject('UI', ['UI'], 'UI'), {x: 0, y: 0}, 0,[new UI()])
 
         super.start();
     }

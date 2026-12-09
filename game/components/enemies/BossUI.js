@@ -1,4 +1,4 @@
-class BossUI extends GameObject {
+class BossUI extends Component {
 
     width = 1840;
     height = 50;
